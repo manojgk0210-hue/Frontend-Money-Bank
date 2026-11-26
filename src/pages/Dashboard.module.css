@@ -1,0 +1,138 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.middle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.accountsSection { display: flex; flex-direction: column; gap: 12px; }
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sectionHead h2, .sectionTitle {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sectionTitle { margin-bottom: 16px; }
+
+.accLabel { color: var(--text-muted); font-weight: 400; font-size: 13px; }
+
+.accountCards { display: flex; flex-direction: column; gap: 10px; }
+
+.accountCard {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.accountCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.accountCard:hover { border-color: var(--border-bright); }
+.accountCardActive { border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.04); }
+.accountCardActive::before { opacity: 1; }
+
+.accTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.accType {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.accBalance {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.accNum {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.05em;
+}
+
+.chartCard { padding: 22px 24px; }
+
+.txList { display: flex; flex-direction: column; margin-top: 16px; }
+
+.txRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.txRow:last-child { border-bottom: none; }
+.txRow:hover { opacity: 0.85; }
+
+.txIcon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.txIconCredit { background: var(--green-dim); color: var(--green); }
+.txIconDebit  { background: var(--red-dim);   color: var(--red); }
+
+.txInfo { flex: 1; min-width: 0; }
+.txType { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.txRef  { display: block; font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 2px; }
+
+.txRight { text-align: right; }
+.txAmount { display: block; font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.txAmountCredit { color: var(--green); }
+.txAmountDebit  { color: var(--red); }
+.txDate { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+@media (max-width: 900px) {
+  .statsGrid { grid-template-columns: 1fr 1fr; }
+  .middle    { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .statsGrid { grid-template-columns: 1fr; }
+}

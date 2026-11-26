@@ -1,0 +1,85 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.formCard { padding: 28px; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 28px;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+
+.tabActive         { color: #000 !important; }
+.tabActive_green   { background: var(--green)  !important; }
+.tabActive_red     { background: var(--red)    !important; }
+.tabActive_accent  { background: var(--accent) !important; }
+
+.formBody { display: flex; flex-direction: column; gap: 18px; }
+
+.right { display: flex; flex-direction: column; gap: 16px; }
+
+.balanceCard { text-align: center; padding: 28px 24px; }
+.balanceLabel { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+.balanceValue { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--accent); }
+.balanceSub   { font-size: 12px; color: var(--text-muted); margin-top: 8px; font-family: monospace; }
+
+.receiptCard { text-align: center; padding: 28px 24px; border-color: rgba(0,229,160,0.2); }
+.receiptCheck {
+  width: 48px; height: 48px;
+  background: var(--green-dim);
+  color: var(--green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 auto 12px;
+}
+.receiptTitle  { font-size: 14px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+.receiptAmount { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); margin-bottom: 16px; }
+.receiptRows   { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.receiptRow    { display: flex; justify-content: space-between; font-size: 12px; }
+.receiptRow span:first-child { color: var(--text-muted); }
+.receiptRow span:last-child  { color: var(--text-secondary); font-family: monospace; }
+
+.tipsCard { padding: 18px 20px; }
+.tipsTitle { font-weight: 700; font-size: 13px; margin-bottom: 8px; color: var(--gold); }
+.tipsCard p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .right  { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .right { grid-template-columns: 1fr; }
+  .tabs  { flex-wrap: wrap; }
+}

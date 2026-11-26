@@ -1,0 +1,129 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.accCard { display: flex; flex-direction: column; gap: 12px; }
+.qrBtn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 9px; border: 1px solid rgba(0,212,255,.22); color: var(--accent); background: rgba(0,212,255,.08); font: 600 12px var(--font-body); cursor: pointer; transition: var(--transition); }
+.qrBtn:hover { background: rgba(0,212,255,.15); }
+.qrModal { background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: var(--radius-xl); padding: 25px; width: 100%; max-width: 390px; display: flex; flex-direction: column; align-items: center; gap: 14px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+.qrModal .modalHead { width: 100%; }
+.qrModal .modalHead h2 { margin: 0 0 5px; }
+.qrAccount { color: var(--text-muted); font-size: 12px; }
+.qrHint { align-self: flex-start; margin: 0; color: var(--text-secondary); font-size: 13px; }
+.qrImage { display: block; width: 240px; height: 240px; border-radius: 12px; background: white; }
+.qrDownload { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+
+.accHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.accTypeChip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.accBalance {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.accNumRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.accNum {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.copyBtn {
+  background: rgba(0,212,255,0.1);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.copyBtn:hover { background: rgba(0,212,255,0.18); }
+
+.accMeta { font-size: 12px; color: var(--text-muted); }
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeUp 0.25s ease;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+}
+
+.modalHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modalHead h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.modalHead button {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  padding: 7px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.modalHead button:hover { background: var(--red-dim); color: var(--red); }
+
+.modalInfo {
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.modalActions { display: flex; gap: 10px; justify-content: flex-end; }

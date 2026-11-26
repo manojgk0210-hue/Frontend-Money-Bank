@@ -1,0 +1,141 @@
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.accSelect { width: 260px; flex-shrink: 0; }
+
+.searchWrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 13px 16px 13px 40px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.searchInput::placeholder { color: var(--text-muted); }
+.searchInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+.tableCard { padding: 0; overflow: hidden; }
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+.loadingRows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.row:last-of-type { border-bottom: none; }
+.row:hover { background: rgba(255,255,255,0.02); }
+
+.rowMain { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.rowIcon {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rowIcon_credit   { background: var(--green-dim); color: var(--green); }
+.rowIcon_debit    { background: var(--red-dim);   color: var(--red); }
+.rowIcon_transfer { background: var(--accent-dim);color: var(--accent); }
+
+.rowType { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.rowRef  { font-size: 11px; color: var(--text-muted); font-family: monospace; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rowDesc { color: var(--text-muted); }
+
+.rowDate    { font-size: 12px; color: var(--text-secondary); }
+.rowBalance { font-size: 13px; color: var(--text-secondary); font-family: monospace; }
+
+.rowAmount { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.rowAmountCredit { color: var(--green); }
+.rowAmountDebit  { color: var(--red); }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.paginationInfo { font-size: 12px; color: var(--text-muted); }
+
+.paginationBtns {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.paginationBtns button {
+  width: 32px; height: 32px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.paginationBtns button:not(:disabled):hover { border-color: var(--accent); color: var(--accent); }
+.paginationBtns button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+@media (max-width: 768px) {
+  .tableHeader { display: none; }
+  .row { grid-template-columns: 1fr auto; gap: 8px; padding: 14px 16px; }
+  .row > *:not(:first-child):not(:last-child) { display: none; }
+  .rowAmount { font-size: 13px; }
+}
